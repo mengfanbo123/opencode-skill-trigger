@@ -22,14 +22,14 @@
     "memory"
   ],
   "license": "MIT",
-  "author": "mengfanbo123",
+  "author": "mangxy",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mengfanbo123/opencode-skill-trigger.git"
+    "url": "git+https://github.com/mangxy/opencode-skill-trigger.git"
   },
-  "homepage": "https://github.com/mengfanbo123/opencode-skill-trigger#readme",
+  "homepage": "https://github.com/mangxy/opencode-skill-trigger#readme",
   "bugs": {
-    "url": "https://github.com/mengfanbo123/opencode-skill-trigger/issues"
+    "url": "https://github.com/mangxy/opencode-skill-trigger/issues"
   },
   "publishConfig": {
     "access": "public"
