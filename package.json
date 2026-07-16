@@ -11,7 +11,7 @@
     "README.md"
   ],
   "scripts": {
-    "test": "echo \"no tests yet\""
+    "test": "node --test"
   },
   "keywords": [
     "opencode",

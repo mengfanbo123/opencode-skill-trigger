@@ -76,38 +76,47 @@ function extractUserText(output) {
 // ── Skill hint matching ─────────────────────────────────────────────
 
 function matchSkills(userText, skills) {
-  if (!skills?.length) return [];
-  const lower = userText.toLowerCase();
-  return skills.filter((s) =>
-    s.keywords?.some((k) => lower.includes(String(k).toLowerCase()))
-  );
+  if (!Array.isArray(skills)) return [];
+  const lower = String(userText || "").toLowerCase();
+  return skills.filter((s) => {
+    if (!s || typeof s !== "object" || !Array.isArray(s.keywords)) {
+      return false;
+    }
+    return s.keywords.some((k) => lower.includes(String(k).toLowerCase()));
+  });
 }
 
 function buildSkillHint(hits, config) {
   if (!hits.length) return "";
-  const names = hits.map((h) => h.skill).join("、");
-  const flag = config.skillHint?.testFlag || "";
+  const names = hits
+    .map((h) => h?.skill)
+    .filter((name) => typeof name === "string" && name.trim())
+    .join("、");
+  if (!names) return "";
+  const flag = config?.skillHint?.testFlag || "";
   return `用${names}。${flag ? " " + flag : ""}`.trim();
 }
 
 function buildWhisper(config) {
-  const prompt = config.whisper?.prompt || "";
+  const prompt = config?.whisper?.prompt || "";
   if (!prompt) return "";
-  const flag = config.whisper?.testFlag || "";
+  const flag = config?.whisper?.testFlag || "";
   return `${prompt}${flag ? " " + flag : ""}`.trim();
 }
 
 // ── Injection builder ───────────────────────────────────────────────
 
 function buildInjection(userText, config) {
+  const safeConfig = config && typeof config === "object" ? config : {};
   const segments = [];
 
-  const hits = matchSkills(userText, config.skills);
+  const hits = matchSkills(userText, safeConfig.skills);
   if (hits.length) {
-    segments.push(buildSkillHint(hits, config));
+    const hint = buildSkillHint(hits, safeConfig);
+    if (hint) segments.push(hint);
   }
 
-  const whisper = buildWhisper(config);
+  const whisper = buildWhisper(safeConfig);
   if (whisper) {
     segments.push(whisper);
   }
@@ -148,7 +157,7 @@ const SkillTriggerPlugin = async (_input) => {
   };
 };
 
-export { SkillTriggerPlugin };
+export { SkillTriggerPlugin, buildInjection, matchSkills };
 
 export default {
   id: "skill-trigger",
